@@ -1,5 +1,12 @@
 <div class="fondo-pagina" [class.modo-claro]="!isDarkMode" aria-hidden="true">
 <app-cursor-personalizado></app-cursor-personalizado>
+<svg class="filtros-svg" width="0" height="0" focusable="false">
+  <!-- Contorno exterior sin relleno: dilata la letra y le resta la letra original -->
+  <filter id="contorno-texto" x="-5%" y="-20%" width="110%" height="140%">
+    <feMorphology in="SourceGraphic" operator="dilate" radius="1.3" result="dilatado" />
+    <feComposite in="dilatado" in2="SourceGraphic" operator="out" />
+  </filter>
+</svg>
 <svg class="cuadricula" xmlns="http://www.w3.org/2000/svg">
   <line x1="7%" y1="0" x2="7%" y2="100%"></line>
   <line x1="50%" y1="0" x2="50%" y2="100%"></line>
@@ -30,8 +37,8 @@
   <div
     class="row container d-flex mx-auto justify-content-center align-items-center"
   >
-    <div class="col-md-12 mb-5 mt-5 pb-5">
-      <nav class="navbar navbar-expand-lg mt-2 fixed-top">
+    <div class="col-md-12">
+      <nav class="navbar navbar-expand-lg fixed-top barra-superior" [class.compacta]="navCompacta">
         <ul
           class="barra-nav d-flex flex-row rounded-5 border-0 p-2 ps-4 pe-4 justify-content-center align-items-center gap-4 list-unstyled m-auto"
         >
@@ -109,28 +116,30 @@
         </ul>
       </nav>
     </div>
-    <div class="col-lg-8 col-12 mb-4 mt-5 pb-5">
-      <div class="pb-3 entrada-hero">
+    <div class="col-xl-10 col-lg-11 col-12">
+      <section class="hero entrada-hero" aria-label="Presentación">
         <div class="hero-grilla">
           <div class="hero-texto text-center text-lg-start">
             <h1 class="nombre-principal">
-              <app-texto-particulas texto="Daniel José Giacinto" [oscuro]="isDarkMode"></app-texto-particulas>
+              <span class="linea-nombre aparecer" style="--retraso: 0.05s">
+                <app-texto-particulas texto="Daniel José" [oscuro]="isDarkMode"></app-texto-particulas>
+              </span>
+              <span class="linea-nombre aparecer" style="--retraso: 0.17s">
+                <app-texto-particulas texto="Giacinto" [oscuro]="isDarkMode"></app-texto-particulas>
+              </span>
             </h1>
-            <p class="rol-principal text-center text-lg-start mb-0" appTextoHover>Full Stack Developer</p>
-            <div class="acciones-hero">
-              <a class="boton-pill boton-pill-contorno boton-pill-hero" href="#contacto">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                  <path d="M10 9H8"></path>
-                  <path d="M16 13H8"></path>
-                  <path d="M16 17H8"></path>
-                </svg>
-                Contáctame
-              </a>
-            </div>
+            <p class="rol-principal aparecer" style="--retraso: 0.42s" appTextoHover><span class="rol-texto">Full Stack Developer</span></p>
+            <p class="hero-resumen aparecer" style="--retraso: 0.56s">
+              Construyo aplicaciones web escalables con <strong>C# .NET</strong>, <strong>Java · Spring Boot</strong>
+              y <strong>Angular</strong>: APIs RESTful, interfaces modernas e integraciones entre sistemas.
+            </p>
+            <ul class="hero-datos aparecer" style="--retraso: 0.7s">
+              <li *ngFor="let dato of datosHero">
+                <strong>{{ dato.prefijo }}{{ dato.actual }}</strong><span>{{ dato.texto }}</span>
+              </li>
+            </ul>
           </div>
-          <div class="hero-foto">
+          <div class="hero-foto aparecer-derecha">
             <div class="marco-foto">
               <span class="marco-foto-fondo" aria-hidden="true"></span>
               <div class="marco-foto-recorte">
@@ -139,26 +148,26 @@
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
-    <div class="col-lg-8 col-sm-12 col-xs-12 mt-5">
-      <div id="experience" class="mt-5 pb-5" appScrollAnimation>
+    <div class="col-lg-8 col-sm-12 col-xs-12">
+      <div id="experience" class="seccion">
         <app-experience></app-experience>
       </div>
-      <div id="education" class="mt-5 pb-5" appScrollAnimation>
+      <div id="education" class="seccion">
         <app-education></app-education>
       </div>
-      <div id="skills" class="mt-5 pb-5" appScrollAnimation>
+      <div id="skills" class="seccion" appRevelar>
         <app-skills></app-skills>
       </div>
-      <div id="projects" class="mt-5 pb-5" appScrollAnimation>
+      <div id="projects" class="seccion">
         <app-projects></app-projects>
       </div>
     </div>
   </div>
 
   <footer id="contacto" class="cierre text-center">
-    <p class="cierre-titulo titulo-display" appTextoHover [ngClass]="isDarkMode ? 'text-white' : 'text-dark'">¿Creamos algo juntos?</p>
+    <p class="cierre-titulo titulo-display" appRevelar appTextoHover [ngClass]="isDarkMode ? 'text-white' : 'text-dark'">¿Creamos algo juntos?</p>
     <div class="contacto-acciones">
       <a class="boton-pill boton-pill-lleno" href="https://wa.me/5493534067588" target="_blank" rel="noopener noreferrer">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

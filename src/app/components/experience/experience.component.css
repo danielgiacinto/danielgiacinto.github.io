@@ -1,172 +1,353 @@
-@media (max-width: 767px) {
-    .timeline-item::before,
-    .timeline-icon {
-        display: none !important;
-    }
-    .timeline-item {
-        padding-left: 0 !important;
-    }
-    .timeline-item > .ps-4 {
-        padding-left: 0 !important;
-    }
-}
-.efecto-vidrio {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
-    border:1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+:host {
+  display: block;
 }
 
-.experience-list {
-    text-align: start;
-    padding-left: 1.15rem;
+/* ==========================================================================
+   Línea de tiempo
+   ========================================================================== */
+.linea-tiempo {
+  --punto: 3.25rem;
+  --separacion: 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
 }
 
-.experience-list li {
-    margin-bottom: 0.45rem;
-    line-height: 1.55;
+.linea-riel {
+  position: absolute;
+  left: calc(var(--punto) / 2 - 1px);
+  top: calc(var(--punto) / 2);
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--borde);
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent);
 }
 
-.timeline {
-    position: relative;
-    margin-top: 5px;
-    padding-left: 8px;
-    border-left: none;
+.linea-progreso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--avance, 0) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(to bottom, transparent 0%, var(--acento) 10%, var(--acento-2) 100%);
+  box-shadow: 0 0 12px rgba(13, 202, 240, 0.35);
 }
 
-.timeline-item {
-    position: relative;
-    margin-bottom: 30px;
-    padding-left: 55px;
+.linea-progreso::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 108, 255, 0.25), 0 0 18px 4px var(--acento-2);
+  opacity: calc(var(--avance, 0) * 40);
 }
-  
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    top: 50px; /* Comienza justo debajo del icono */
-    left: 24.5px;
-    width: 3px;
-    height: 108%; /* Termina justo en el centro del siguiente icono */
-    background-color: rgba(255, 255, 255, 0.1);
-    z-index: -1;
+
+:host-context(.modo-claro) .linea-progreso::after {
+  background: var(--acento-2);
 }
-  
-.timeline-item.last::before {
-    display: none !important;
+
+/* ==========================================================================
+   Hito
+   ========================================================================== */
+.hito {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--punto) minmax(0, 1fr);
+  gap: var(--separacion);
+  align-items: start;
 }
-  
-.timeline-icon {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50px;
-    height: 50px;
-    background-color: #0dcaf0;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1;
-    overflow: hidden;
+
+.hito-punto {
+  --marca: var(--acento);
+  position: relative;
+  z-index: 1;
+  width: var(--punto);
+  height: var(--punto);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--borde-fuerte);
+  background: #161618;
+  color: #fff;
+  font-size: 1.2rem;
+  transition:
+    transform 0.6s var(--curva),
+    filter 0.6s ease,
+    opacity 0.6s ease,
+    box-shadow 0.6s ease,
+    border-color 0.6s ease;
+}
+
+:host-context(.modo-claro) .hito-punto {
+  background: #fff;
+}
+
+.hito-punto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.logo-cuos { --marca: #8764fa; }
+.logo-epam { --marca: #39c2d7; }
+.logo-vates { --marca: #2563eb; }
+.logo-toti { --marca: #ef4444; }
+.logo-baiocco {
+  --marca: #10b981;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+}
+
+.hito-cuerpo {
+  padding: 1.6rem 1.75rem 1.5rem;
+  border-radius: 1.35rem;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  transition:
+    opacity 0.9s var(--curva),
+    transform 0.9s var(--curva),
+    filter 0.9s var(--curva),
+    border-color 0.6s ease,
+    background-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.hito.encendido .hito-cuerpo {
+  border-color: var(--borde-fuerte);
+  box-shadow: var(--sombra-card);
+}
+
+.hito-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.hito-periodo {
+  color: var(--acento);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hito-duracion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  color: var(--texto-tenue);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.hito-duracion.es-actual {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.punto-actual {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.hito-puesto {
+  margin: 0;
+  color: var(--texto);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.hito-empresa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0.4rem 0 1.1rem;
+  font-size: 0.92rem;
+}
+
+.empresa-nombre {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.empresa-lugar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--texto-tenue);
+}
+
+.hito-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hito-lista li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.hito-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--acento);
+}
+
+.hito-lista li ::ng-deep b {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.hito-ver-mas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: gap 0.3s ease, opacity 0.3s ease;
+}
+
+.hito-ver-mas:hover {
+  gap: 0.6rem;
+}
+
+.hito-ver-mas:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.hito-tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  padding: 1.15rem 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--borde);
+}
+
+/* ==========================================================================
+   Animación al hacer scroll (sólo si el movimiento está habilitado)
+   ========================================================================== */
+.animada .hito-punto {
+  transform: scale(0.72);
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.animada .hito.encendido .hito-punto {
+  transform: scale(1);
+  filter: none;
+  opacity: 1;
+  border-color: var(--marca);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--marca) 18%, transparent), 0 0 26px -2px var(--marca);
+}
+
+.animada .hito-cuerpo {
+  opacity: 0;
+  transform: translate3d(36px, 0, 0);
+  filter: blur(8px);
+}
+
+.animada .hito.visible .hito-cuerpo {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.animada .hito-lista li,
+.animada .hito-tecnologias li {
+  opacity: 0;
+}
+
+.animada .hito.visible .hito-lista li {
+  animation: entrarItem 0.7s var(--curva) both;
+  animation-delay: calc(0.28s + var(--j, 0) * 0.07s);
+}
+
+.animada .hito.visible .hito-tecnologias li {
+  animation: entrarItem 0.6s var(--curva) 0.55s both;
+}
+
+@keyframes entrarItem {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .linea-tiempo {
+    --punto: 2.5rem;
+    --separacion: 0.9rem;
+    gap: 2rem;
+  }
+
+  .hito-punto {
+    font-size: 1rem;
     padding: 3px;
-}
+  }
 
-.company-logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 50%;
-    background-color: transparent;
-}
+  .hito-cuerpo {
+    padding: 1.2rem 1.15rem 1.15rem;
+    border-radius: 1.1rem;
+  }
 
-/* CUOS - Color morado/violeta basado en su logo */
-.timeline-icon-cuos {
-    background-color: #8764FA;
-    background: linear-gradient(135deg, #8764FA 0%, #6B46C1 100%);
-}
+  .hito-lista li {
+    font-size: 0.9rem;
+  }
 
-/* EPAM - Color azul verdoso basado en su logo */
-.timeline-icon-epam {
-    background-color: #39C2D7;
-    background: linear-gradient(135deg, #39C2D7 0%, #2A9DB8 100%);
+  .animada .hito-cuerpo {
+    transform: translate3d(0, 24px, 0);
+  }
 }
-
-/* Vates - Color azul basado en su logo */
-.timeline-icon-vates {
-    background-color: #1E40AF;
-    background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
-}
-
-/* Toti Conti - Color rojo similar al logo */
-.timeline-icon-toti {
-    background-color: #DC2626;
-    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-}
-
-/* Baiocco Menardi - Color verde para diferenciarlo */
-.timeline-icon-baiocco {
-    background-color: #10B981;
-    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-}
-
-/* Modo claro - Ajustes para los logos */
-.modo-claro .timeline-icon {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.modo-claro .timeline-icon-cuos {
-    background: linear-gradient(135deg, #9B7DFF 0%, #7C5BCF 100%);
-}
-
-.modo-claro .timeline-icon-epam {
-    background: linear-gradient(135deg, #4DD4E8 0%, #3BB5C9 100%);
-}
-
-.modo-claro .timeline-icon-vates {
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-}
-
-.modo-claro .timeline-icon-toti {
-    background: linear-gradient(135deg, #F87171 0%, #EF4444 100%);
-}
-
-.modo-claro .timeline-icon-baiocco {
-    background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
-}
-
-/* Estilos para botones Ver más/Ver menos */
-.btn-link.text-info {
-    color: #0dcaf0 !important;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
-}
-
-.btn-link.text-info:hover {
-    color: #0aa2c0 !important;
-    transform: translateX(3px);
-}
-
-.btn-link.text-info i {
-    margin-right: 5px;
-    transition: transform 0.3s ease;
-}
-
-.btn-link.text-info:hover i {
-    transform: translateY(2px);
-}
-
-.modo-claro .btn-link.text-info {
-    color: #0dcaf0 !important;
-}
-
-.modo-claro .btn-link.text-info:hover {
-    color: #0aa2c0 !important;
-}
-  
-  
-  

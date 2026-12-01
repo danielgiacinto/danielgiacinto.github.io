@@ -283,3 +283,136 @@ body {
     }
 }
 
+
+/* ==========================================================================
+   Tokens de diseño compartidos (se heredan en todos los componentes)
+   ========================================================================== */
+.lienzo {
+    --texto: #f4f1ea;
+    --texto-suave: rgba(244, 241, 234, 0.72);
+    --texto-tenue: rgba(244, 241, 234, 0.48);
+    --borde: rgba(255, 255, 255, 0.08);
+    --borde-fuerte: rgba(255, 255, 255, 0.16);
+    --superficie: rgba(255, 255, 255, 0.025);
+    --superficie-2: rgba(255, 255, 255, 0.05);
+    --acento: #0dcaf0;
+    --acento-2: #8b6cff;
+    --acento-suave: rgba(13, 202, 240, 0.12);
+    --sombra-card: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+    --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lienzo.modo-claro {
+    --texto: #161616;
+    --texto-suave: rgba(22, 22, 22, 0.72);
+    --texto-tenue: rgba(22, 22, 22, 0.5);
+    --borde: rgba(0, 0, 0, 0.08);
+    --borde-fuerte: rgba(0, 0, 0, 0.16);
+    --superficie: rgba(255, 255, 255, 0.55);
+    --superficie-2: rgba(255, 255, 255, 0.85);
+    --acento: #0aa2c0;
+    --acento-2: #6d4ed6;
+    --acento-suave: rgba(10, 162, 192, 0.1);
+    --sombra-card: 0 30px 60px -34px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Revelado al hacer scroll (directiva appRevelar)
+   ========================================================================== */
+.revelar {
+    opacity: 0 !important;
+    filter: blur(8px) !important;
+    transition:
+        opacity 0.95s var(--curva, ease) var(--revelar-retraso, 0ms),
+        transform 0.95s var(--curva, ease) var(--revelar-retraso, 0ms),
+        filter 0.95s var(--curva, ease) var(--revelar-retraso, 0ms) !important;
+}
+
+.revelar-abajo { transform: translate3d(0, 32px, 0) !important; }
+.revelar-izquierda { transform: translate3d(-40px, 0, 0) !important; }
+.revelar-derecha { transform: translate3d(40px, 0, 0) !important; }
+.revelar-escala { transform: translate3d(0, 18px, 0) scale(0.96) !important; }
+
+.revelar.revelado {
+    opacity: 1 !important;
+    filter: blur(0) !important;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   Encabezado de sección
+   ========================================================================== */
+.encabezado-seccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.6rem;
+    margin: 0 auto 3.25rem;
+    max-width: 40rem;
+}
+
+.encabezado-seccion .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--acento);
+}
+
+.encabezado-seccion .eyebrow::before,
+.encabezado-seccion .eyebrow::after {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.encabezado-seccion .titulo-seccion {
+    margin: 0;
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.encabezado-seccion .bajada {
+    margin: 0.25rem 0 0;
+    color: var(--texto-tenue);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+/* Chips de tecnología reutilizables */
+.chip-tec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .revelar,
+    .revelar.revelado {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .aparecer,
+    .aparecer-derecha {
+        animation: none !important;
+    }
+}

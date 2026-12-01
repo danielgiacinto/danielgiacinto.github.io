@@ -10,6 +10,7 @@ import { EducationComponent } from './components/education/education.component';
 import { ScrollAnimationDirective } from './directives/scroll-animation.directive';
 import { EnfoqueScrollDirective } from './directives/enfoque-scroll.directive';
 import { TextoHoverDirective } from './directives/texto-hover.directive';
+import { RevelarDirective } from './directives/revelar.directive';
 import { TextoParticulasComponent } from './components/texto-particulas/texto-particulas.component';
 import { CursorPersonalizadoComponent } from './components/cursor-personalizado/cursor-personalizado.component';
 
@@ -23,6 +24,7 @@ import { CursorPersonalizadoComponent } from './components/cursor-personalizado/
     ScrollAnimationDirective,
     EnfoqueScrollDirective,
     TextoHoverDirective,
+    RevelarDirective,
     TextoParticulasComponent,
     CursorPersonalizadoComponent
   ],

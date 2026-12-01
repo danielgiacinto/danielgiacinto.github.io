@@ -45,6 +45,7 @@
     background: transparent !important;
     background-image: none !important;
     min-height: 100vh;
+    overflow-x: clip;
 }
 
 .modo-claro {
@@ -60,90 +61,7 @@
 }
 
 .entrada-hero {
-    animation: enfocar 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.grilla-datos {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 1.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.celda-dato {
-    position: relative;
-    padding: 2.4rem 1rem;
-    text-align: center;
-    border-left: 1px solid rgba(255, 255, 255, 0.22);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
-}
-
-.celda-dato:last-child {
-    border-right: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.celda-dato i {
-    font-size: 2rem;
-    color: #0dcaf0;
-}
-
-.celda-dato::before,
-.celda-dato::after,
-.grilla-datos::before,
-.grilla-datos::after {
-    content: "+";
-    position: absolute;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 16px;
-    line-height: 1;
-    font-weight: 300;
-    pointer-events: none;
-}
-
-.celda-dato::before { top: -9px; left: -7px; }
-.celda-dato::after { bottom: -9px; left: -7px; }
-.grilla-datos::before { top: -9px; right: -7px; }
-.grilla-datos::after { bottom: -9px; right: -7px; }
-
-.celda-dato:hover {
-    transform: scale(1.06);
-    z-index: 2;
-    background: rgba(13, 202, 240, 0.07);
-}
-
-.modo-claro .grilla-datos,
-.modo-claro .celda-dato,
-.modo-claro .celda-dato:last-child {
-    border-color: rgba(0, 0, 0, 0.16);
-}
-
-.modo-claro .celda-dato::before,
-.modo-claro .celda-dato::after,
-.modo-claro .grilla-datos::before,
-.modo-claro .grilla-datos::after {
-    color: rgba(0, 0, 0, 0.45);
-}
-
-.modo-claro .celda-dato:hover {
-    background: rgba(109, 78, 214, 0.06);
-}
-
-@media (max-width: 767px) {
-    .grilla-datos {
-        grid-template-columns: 1fr;
-    }
-
-    .celda-dato,
-    .celda-dato:last-child {
-        border-right: 1px solid rgba(255, 255, 255, 0.22);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .celda-dato:last-child {
-        border-bottom: 0;
-    }
+    will-change: transform, opacity;
 }
 
 .cierre {
@@ -174,10 +92,6 @@
     height: 0.95rem;
 }
 
-.acciones-hero {
-    margin-top: 1.9rem;
-}
-
 .hero-grilla {
     display: flex;
     align-items: center;
@@ -198,7 +112,10 @@
 
     .hero-foto {
         align-self: center;
+        order: -1;
+        margin-bottom: 1.5rem;
     }
+
 }
 
 .hero-texto {
@@ -212,13 +129,10 @@
 }
 
 .hero-texto ::ng-deep .medida {
-    font-size: clamp(1.55rem, 6.4cqi, 3.35rem);
-}
-
-@media (min-width: 992px) {
-    .hero-texto ::ng-deep .medida {
-        font-size: clamp(1.55rem, 8cqi, 3.75rem);
-    }
+    font-size: clamp(2.6rem, 14.5cqi, 5.4rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
 }
 
 .marco-foto {
@@ -275,19 +189,19 @@
 
 @media (min-width: 992px) {
     .hero-grilla {
-        justify-content: flex-start;
-        gap: 1.6rem;
+        justify-content: space-between;
+        gap: 2.5rem;
     }
 
     .marco-foto {
-        width: 12.75rem;
-        margin: 0;
+        width: 14rem;
+        margin: 0 1rem 0 0;
     }
 }
 
 @media (min-width: 1200px) {
     .marco-foto {
-        width: 14.25rem;
+        width: 16rem;
     }
 }
 
@@ -307,25 +221,6 @@
     }
 }
 
-.cierre-correo {
-    display: inline-block;
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    color: #0dcaf0;
-    font-weight: 560;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(13, 202, 240, 0.45);
-    transition: letter-spacing 0.45s ease, color 0.3s ease;
-}
-
-.cierre-correo:hover {
-    letter-spacing: 0.06em;
-    color: #7b5cff;
-}
-
-.entrada-diferida {
-    animation: enfocar 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-}
-
 .barra-nav {
     background: rgba(17, 17, 19, 0.55);
     backdrop-filter: blur(18px);
@@ -336,27 +231,6 @@
 .modo-claro .barra-nav {
     background: rgba(255, 255, 255, 0.78);
     border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-@keyframes enfocar {
-    from {
-        opacity: 0;
-        filter: blur(16px);
-        transform: translateY(22px);
-    }
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none;
-    }
-}
-
-.modo-claro .efecto-vidrio {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
 }
 
 .modo-claro .color-header {
@@ -370,73 +244,6 @@
 .color-header.activo,
 .modo-claro .color-header.activo {
     color: #0dcaf0;
-}
-
-.rol-principal {
-    color: rgba(244, 241, 234, 0.72);
-    font-weight: 520;
-    font-stretch: 108%;
-    letter-spacing: -0.03em;
-    font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-    font-size: clamp(1.05rem, 4.8cqi, 1.55rem);
-    line-height: 1.25;
-    max-width: 100%;
-    margin-top: 0.7rem;
-    text-wrap: balance;
-}
-
-.modo-claro .rol-principal {
-    color: rgba(20, 20, 20, 0.72);
-}
-
-.foto-perfil {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-}
-
-.modo-claro .foto-perfil {
-    border-color: rgba(0, 0, 0, 0.12);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-}
-
-.enlace-dato {
-    color: inherit;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.enlace-dato:hover,
-.enlace-dato:focus-visible {
-    color: #0dcaf0;
-}
-
-.pie {
-    padding: 2.5rem 1rem 0.5rem;
-}
-
-.enlace-pie {
-    color: #0dcaf0;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.enlace-pie:hover,
-.enlace-pie:focus-visible {
-    text-decoration: underline;
-}
-
-.efecto-vidrio {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
 }
 
 .color-header {
@@ -453,29 +260,6 @@
 .nav-item:hover {
      transform: scale(1.02);
      z-index: 2;
-}
-
-.boton-redes {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
-    scale: 1.0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    transition: transform 0.3s ease-in-out;
-}
-
-.boton-redes:hover {
-    transform: scale(1.05);
-}
-
-.modo-claro .boton-redes {
-    background: linear-gradient(120deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02));
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-    color: #212529 !important;
-}
-
-.modo-claro .boton-redes:hover {
-    background: linear-gradient(120deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05));
 }
 
 button:not(.btn-close) {
@@ -622,18 +406,6 @@ button:not(.btn-close):hover::before {
     transform: translateY(-3px);
 }
 
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-    }
-    40% {
-        transform: translateY(-10px);
-    }
-    60% {
-        transform: translateY(-5px);
-    }
-}
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -695,3 +467,254 @@ button:not(.btn-close):hover::before {
         max-height: 45px !important;
     }
 }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+    position: relative;
+    min-height: min(100svh, 56rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7.5rem 0 6rem;
+}
+
+.linea-nombre {
+    display: block;
+}
+
+
+
+
+.rol-principal {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.45rem, 7.4cqi, 3.4rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    white-space: nowrap;
+    /* Sólo contorno: el filtro SVG #contorno-texto dilata la letra y le resta
+       la original, así el interior queda transparente (sin relleno) y sin las
+       líneas internas que genera -webkit-text-stroke en fuentes variables. */
+    /* Color sólido: con transparencia el filtro dejaría un velo dentro de la letra */
+    color: #f4f1ea;
+}
+
+/* El filtro va en un span interno para que no lo pise la animación de entrada */
+.rol-texto {
+    display: inline-block;
+    padding: 0.08em 0.04em;
+    opacity: 0.85;
+    filter: url(#contorno-texto);
+}
+
+.modo-claro .rol-principal {
+    color: #161616;
+}
+
+.hero-resumen {
+    max-width: 34rem;
+    margin: 1.6rem 0 0;
+    color: var(--texto-suave);
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    line-height: 1.7;
+}
+
+.hero-resumen strong {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.hero-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 2.2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-datos li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hero-datos strong {
+    color: var(--texto);
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-stretch: 115%;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.hero-datos span {
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    max-width: 8.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .hero {
+        padding-top: 6.5rem;
+    }
+
+    .hero-resumen {
+        margin-inline: auto;
+    }
+
+    .hero-datos {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-datos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero-datos {
+        gap: 0.75rem;
+    }
+
+    .hero-datos li {
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-datos span {
+        font-size: 0.7rem;
+    }
+}
+
+/* Entradas animadas del hero */
+.aparecer {
+    animation: aparecer 1.1s var(--curva) var(--retraso, 0s) both;
+}
+
+.aparecer-derecha {
+    animation: aparecerDerecha 1.5s var(--curva) 0.35s both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+@keyframes aparecerDerecha {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateX(90px) rotate(2deg);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+
+
+
+
+/* Separación entre secciones */
+.seccion {
+    padding: 5.5rem 0;
+    scroll-margin-top: 3rem;
+}
+
+/* ==========================================================================
+   Navegación: se compacta al hacer scroll
+   ========================================================================== */
+.barra-superior {
+    margin-top: 0.75rem;
+    transition: margin-top 0.5s var(--curva);
+    animation: bajarNav 0.9s var(--curva) 0.1s both;
+}
+
+@keyframes bajarNav {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: none; }
+}
+
+.barra-nav {
+    transition:
+        padding 0.5s var(--curva),
+        gap 0.5s var(--curva),
+        background-color 0.4s ease,
+        box-shadow 0.5s ease,
+        border-color 0.4s ease;
+}
+
+.barra-nav .nav-link {
+    transition: font-size 0.5s var(--curva), padding 0.5s var(--curva), color 0.25s ease;
+}
+
+.barra-nav .toggle {
+    transition: width 0.5s var(--curva), height 0.5s var(--curva), background-color 0.3s ease;
+}
+
+.barra-nav .toggle svg {
+    transition: transform 0.5s var(--curva);
+}
+
+.barra-superior.compacta {
+    margin-top: 0.4rem;
+}
+
+.compacta .barra-nav {
+    padding: 0.2rem 1rem !important;
+    gap: 1.1rem !important;
+    background: rgba(17, 17, 19, 0.78);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+}
+
+.modo-claro .compacta .barra-nav {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.22);
+}
+
+.compacta .barra-nav .nav-link {
+    font-size: 0.84rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+.compacta .barra-nav .toggle {
+    width: 28px;
+    height: 28px;
+}
+
+.compacta .barra-nav .toggle svg {
+    transform: scale(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barra-superior {
+        animation: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .marco-foto {
+        width: min(100%, 11rem);
+    }
+}
+
