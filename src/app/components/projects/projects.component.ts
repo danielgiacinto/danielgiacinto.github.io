@@ -2,7 +2,10 @@ import { Component } from '@angular/core';
 
 interface Tecnologia {
   nombre: string;
-  icono: string;
+  /** Archivo de assets/tecnologias, sin extensión. */
+  icono?: string;
+  /** Clase de Bootstrap Icons, para lo que no tiene logo propio. */
+  bi?: string;
 }
 
 interface Enlace {
@@ -26,6 +29,8 @@ interface Proyecto {
   imagen?: string;
   altImagen?: string;
   destacado?: boolean;
+  /** Vista previa en 16:9 en lugar de 16:10. */
+  panoramica?: boolean;
 }
 
 @Component({
@@ -120,14 +125,52 @@ export class ProjectsComponent {
       ],
       vista: 'https://github.com/danielgiacinto/script-agroads',
       dominio: 'github.com/danielgiacinto/script-agroads'
+    },
+    {
+      id: 'monkey-kart',
+      titulo: 'Monkey Kart 3D',
+      subtitulo: 'Isla Turbo',
+      categoria: 'Videojuego · Proyecto personal',
+      destacado: true,
+      panoramica: true,
+      descripcion:
+        'Juego de carreras de karts en 3D que corre directo en el navegador, inspirado en el Monkey Kart de 2007. Hecho en ' +
+        '<b>JavaScript</b> con <b>Three.js</b>, con física de conducción y shaders propios, música y efectos sintetizados y rivales ' +
+        'controlados por la computadora. El multijugador comparte una misma simulación determinista entre cliente y servidor.',
+      destacados: [
+        '5 circuitos y 9 pilotos, cada uno con su poder especial',
+        'Copas, carrera rápida, entrenamiento y contrarreloj',
+        'Salas online y en red local de hasta 8 jugadores',
+        'Derrapes con turbo, rampas, atajos y objetos',
+        'Teclado, joystick y pantalla táctil, con cuatro calidades gráficas'
+      ],
+      tecnologias: [
+        { nombre: 'JavaScript', icono: 'javascript' },
+        { nombre: 'Three.js', icono: 'threejs' },
+        { nombre: 'WebGL 2 · GLSL', bi: 'bi-badge-3d' },
+        { nombre: 'Vite', icono: 'vite' },
+        { nombre: 'Node.js', icono: 'nodejs' },
+        { nombre: 'WebSocket', bi: 'bi-hdd-network' },
+        { nombre: 'WebRTC', bi: 'bi-broadcast' },
+        { nombre: 'Web Audio', bi: 'bi-soundwave' },
+        { nombre: 'Gamepad API', bi: 'bi-controller' },
+        { nombre: 'Bob (modelado 3D)', bi: 'bi-box' },
+        { nombre: 'Cloudflare D1', bi: 'bi-cloud' },
+        { nombre: 'Docker', icono: 'docker' },
+        { nombre: 'Playwright', icono: 'playwright' },
+        { nombre: 'Claude Code', bi: 'bi-stars' }
+      ],
+      enlaces: [
+        { texto: 'Jugar', url: 'https://claude.ai/artifact/8in99QRR9MkVanYQWUgXXp', icono: 'bi-controller', principal: true }
+      ],
+      vista: 'https://claude.ai/artifact/8in99QRR9MkVanYQWUgXXp',
+      dominio: 'claude.ai/artifact/8in99QRR9MkVanYQWUgXXp',
+      imagen: 'assets/proyectos/monkey-kart.jpg',
+      altImagen: 'Menú principal de Monkey Kart 3D con un mono manejando un buggy amarillo'
     }
   ];
 
-  get destacado(): Proyecto {
-    return this.proyectos[0];
-  }
-
-  get secundarios(): Proyecto[] {
-    return this.proyectos.slice(1);
-  }
+  readonly principal = this.proyectos[0];
+  readonly secundarios = this.proyectos.filter((p) => !p.destacado);
+  readonly personal = this.proyectos[this.proyectos.length - 1];
 }

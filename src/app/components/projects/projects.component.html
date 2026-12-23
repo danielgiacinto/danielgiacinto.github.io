@@ -1,27 +1,11 @@
 <header class="encabezado-seccion" appRevelar>
   <span class="eyebrow">04 · Trabajo</span>
   <h2 class="titulo-seccion" appTextoHover>Proyectos</h2>
-  <p class="bajada">Productos reales, en producción, construidos de punta a punta.</p>
+  <p class="bajada">Productos reales y proyectos personales, construidos de punta a punta.</p>
 </header>
 
 <!-- Proyecto destacado -->
-<article class="proyecto proyecto-destacado" appRevelar="escala">
-  <ng-container *ngTemplateOutlet="vista; context: { $implicit: destacado }"></ng-container>
-
-  <div class="proyecto-cuerpo">
-    <div class="destacado-columna">
-      <ng-container *ngTemplateOutlet="cabecera; context: { $implicit: destacado, numero: 1 }"></ng-container>
-      <p class="proyecto-desc" [innerHTML]="destacado.descripcion"></p>
-      <ul class="proyecto-funciones">
-        <li *ngFor="let funcion of destacado.destacados"><i class="bi bi-check2" aria-hidden="true"></i>{{ funcion }}</li>
-      </ul>
-    </div>
-    <div class="destacado-columna destacado-lateral">
-      <ng-container *ngTemplateOutlet="stack; context: { $implicit: destacado }"></ng-container>
-      <ng-container *ngTemplateOutlet="acciones; context: { $implicit: destacado }"></ng-container>
-    </div>
-  </div>
-</article>
+<ng-container *ngTemplateOutlet="ancha; context: { $implicit: principal, numero: 1 }"></ng-container>
 
 <!-- Resto de proyectos -->
 <div class="grilla-proyectos">
@@ -41,7 +25,30 @@
   </article>
 </div>
 
+<!-- Proyecto personal -->
+<ng-container *ngTemplateOutlet="ancha; context: { $implicit: personal, numero: proyectos.length }"></ng-container>
+
 <!-- Plantillas compartidas -->
+<ng-template #ancha let-p let-numero="numero">
+  <article class="proyecto proyecto-destacado" appRevelar="escala">
+    <ng-container *ngTemplateOutlet="vista; context: { $implicit: p }"></ng-container>
+
+    <div class="proyecto-cuerpo">
+      <div class="destacado-columna">
+        <ng-container *ngTemplateOutlet="cabecera; context: { $implicit: p, numero: numero }"></ng-container>
+        <p class="proyecto-desc" [innerHTML]="p.descripcion"></p>
+        <ul class="proyecto-funciones">
+          <li *ngFor="let funcion of p.destacados"><i class="bi bi-check2" aria-hidden="true"></i>{{ funcion }}</li>
+        </ul>
+      </div>
+      <div class="destacado-columna destacado-lateral">
+        <ng-container *ngTemplateOutlet="stack; context: { $implicit: p }"></ng-container>
+        <ng-container *ngTemplateOutlet="acciones; context: { $implicit: p }"></ng-container>
+      </div>
+    </div>
+  </article>
+</ng-template>
+
 <ng-template #vista let-p>
   <a class="proyecto-vista" [href]="p.vista" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Abrir ' + p.titulo">
     <div class="ventana">
@@ -50,7 +57,7 @@
         <span class="ventana-url"><i class="bi bi-lock-fill"></i>{{ p.dominio }}</span>
         <span class="ventana-abrir"><i class="bi bi-arrow-up-right"></i></span>
       </div>
-      <div class="ventana-contenido">
+      <div class="ventana-contenido" [class.panoramica]="p.panoramica">
         <img *ngIf="p.imagen" [src]="p.imagen" [alt]="p.altImagen" loading="lazy" width="1280" height="800" />
 
         <div *ngIf="!p.imagen" class="terminal" aria-hidden="true">
@@ -85,7 +92,8 @@
     <span class="stack-titulo">Stack</span>
     <ul class="stack-grilla">
       <li class="tec" *ngFor="let tec of p.tecnologias">
-        <img [src]="'assets/tecnologias/' + tec.icono + '.svg'" alt="" width="18" height="18" loading="lazy" />
+        <i *ngIf="tec.bi" class="bi" [ngClass]="tec.bi" aria-hidden="true"></i>
+        <img *ngIf="tec.icono" [src]="'assets/tecnologias/' + tec.icono + '.svg'" alt="" width="18" height="18" loading="lazy" />
         <span>{{ tec.nombre }}</span>
       </li>
     </ul>

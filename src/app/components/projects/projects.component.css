@@ -121,6 +121,10 @@
   overflow: hidden;
 }
 
+.ventana-contenido.panoramica {
+  aspect-ratio: 16 / 9;
+}
+
 .ventana-contenido img {
   display: block;
   width: 100%;
@@ -327,6 +331,13 @@
   object-fit: contain;
 }
 
+.tec i {
+  flex: 0 0 auto;
+  color: var(--acento);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
 .tec span {
   min-width: 0;
   line-height: 1.2;
@@ -396,6 +407,10 @@
    ========================================================================== */
 .proyecto-destacado {
   margin-bottom: 1.5rem;
+}
+
+.grilla-proyectos + .proyecto-destacado {
+  margin: 1.5rem 0 0;
 }
 
 .proyecto-destacado .proyecto-vista {
